@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">NBA Statistics</string>
+    <string name="headerText">Hae NBA-joukkueen parhaan pistemiehen\nkausitilastot valitulta kaudelta</string>
+    <string name="season">Kausi</string>
+    <string name="team">Joukkue</string>
+    <string name="fetchStatistics">Hae</string>
+    <string name="arrowIcon">arrowIcon</string>
+    <string name="logo">logo</string>
+    <string name="statisticsHeader">Kausitilastot</string>
+    <string name="infoText">Tekijä</string>
+    <string name="playerName">Nimi</string>
+    <string name="playerAge">Ikä</string>
+    <string name="position">Pelipaikka</string>
+    <string name="games">Ottelut</string>
+    <string name="offensiveRb">Hyökkäyslevypallot</string>
+    <string name="defensiveRb">Puolustuslevypallot</string>
+    <string name="assists">Syötöt</string>
+    <string name="steals">Pallon riistot</string>
+    <string name="blocks">Blokkaukset</string>
+    <string name="turnovers">Pallon menetykset</string>
+    <string name="personalFouls">Virheet</string>
+    <string name="points">Pisteet</string>
+    <string name="back">Takaisin</string>
+    <string name="errorText">Tietoja ei löytynyt!</string>
+    <string name="developer">Heikki Törmänen @2025</string>
+</resources>
