@@ -16,8 +16,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
-    var seasonTextView: AutoCompleteTextView? = null
-    var teamTextView: AutoCompleteTextView? = null
+    var seasonText: AutoCompleteTextView? = null
+    var teamText: AutoCompleteTextView? = null
     var seasonArrowIcon: ImageView? = null
     var teamArrowIcon: ImageView? = null
     var button: Button? = null
@@ -71,40 +71,40 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        seasonTextView = findViewById(R.id.season)
-        teamTextView = findViewById(R.id.team)
+        seasonText = findViewById(R.id.season)
+        teamText = findViewById(R.id.team)
         seasonArrowIcon = findViewById(R.id.season_arrow_icon)
         teamArrowIcon = findViewById(R.id.team_arrow_icon)
         button = findViewById(R.id.buttonFetch)
 
         val adapter: ArrayAdapter<String> =
             ArrayAdapter<String>(this, android.R.layout.simple_dropdown_item_1line, seasons)
-        seasonTextView?.setAdapter(adapter)
-        seasonTextView?.isEnabled = false
-        seasonArrowIcon?.setOnClickListener { seasonTextView?.showDropDown() }
+        seasonText?.setAdapter(adapter)
+        seasonText?.isEnabled = false
+        seasonArrowIcon?.setOnClickListener { seasonText?.showDropDown() }
 
         val adapter2: ArrayAdapter<String> =
             ArrayAdapter<String>(this, android.R.layout.simple_dropdown_item_1line, teams.map { team -> team.name})
-        teamTextView?.setAdapter(adapter2)
-        teamTextView?.isEnabled = false
-        teamArrowIcon?.setOnClickListener { teamTextView?.showDropDown() }
+        teamText?.setAdapter(adapter2)
+        teamText?.isEnabled = false
+        teamArrowIcon?.setOnClickListener { teamText?.showDropDown() }
     }
 
     fun buttonClick(view: View) {
-        val selectedTeamName = teamTextView?.getText().toString()
-        val querySeasonString: String = seasonTextView?.getText().toString()
-        val queryTeamString: String? = getApiQueryTeamAbbreviation(selectedTeamName)
-        val teamWholeName: String? = getTeamWholeName(selectedTeamName)
+        val selectedTeamName = teamText?.getText().toString()
+        val querySeasonString: String = seasonText?.getText().toString()
 
         if (TextUtils.isEmpty(querySeasonString)) {
-            seasonTextView?.error = "Kenttä ei voi olla tyhjä"
+            Toast.makeText(this, "Kausi-kenttä ei voi olla tyhjä", Toast.LENGTH_SHORT).show()
             return
         }
         if (TextUtils.isEmpty(selectedTeamName)) {
-            teamTextView?.error = "Kenttä ei voi olla tyhjä"
+            Toast.makeText(this, "Joukkue-kenttä ei voi olla tyhjä", Toast.LENGTH_SHORT).show()
             return
         }
 
+        val queryTeamString: String? = getApiQueryTeamAbbreviation(selectedTeamName)
+        val teamWholeName: String? = getTeamWholeName(selectedTeamName)
         val bundle = Bundle()
         bundle.putString("season", querySeasonString)
         bundle.putString("team", queryTeamString)
