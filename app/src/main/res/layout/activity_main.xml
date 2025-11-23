@@ -23,7 +23,7 @@
             android:layout_width="230dp"
             android:layout_height="190dp"
             android:layout_gravity="center"
-            android:layout_marginTop="200dp"
+            android:layout_marginTop="150dp"
             android:background="@drawable/logo"
             android:contentDescription="@string/logo"
             app:layout_constraintEnd_toEndOf="parent"
